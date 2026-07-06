@@ -1,0 +1,26 @@
+class Solution {
+public:
+    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+        ListNode final(0);
+        ListNode* tail=&final;
+        ListNode* a=list1;
+        ListNode* b=list2;
+        while(a!=nullptr && b!=nullptr){
+            if(a->val>b->val) {
+                tail->next=b;
+                b=b->next;}
+            else {
+                tail->next=a;
+                a=a->next;}
+            tail=tail->next;
+        }
+        if(a!=nullptr){
+            tail->next=a;
+        }
+        else if(b!=nullptr){
+            tail->next=b;
+        }
+        return final.next;
+        }
+    
+};
